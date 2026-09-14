@@ -1,104 +1,204 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
 <EmBitz_project_file>
-  <EmBitzVersion release="2.65" revision="0" />
-  <FileVersion major="2" minor="0" />
-  <Project>
-    <Option title="board_st68x" />
-    <Option pch_mode="2" />
-    <Option compiler="armgcc_eb" />
-    <Build>
-      <Target title="Debug">
-        <Option output="bin\Debug\board_st68x.elf" />
-        <Option object_output="obj\Debug\" />
-        <Option type="0" />
-        <Option compiler="armgcc_eb" />
-        <Option projectDeviceOptionsRelation="0" />
-        <Compiler>
-          <Add option="-g3" /><Add option="-O0" /><Add option="-Wall" />
-          <Add option="-fdata-sections" /><Add option="-ffunction-sections" />
-          <Add symbol="DEBUG" />
-        </Compiler>
-        <Assembler><Add option="-Wa,--gdwarf-2" /></Assembler>
-        <Linker><Add option="-Wl,--gc-sections" /><Add option="-Wl,-Map=bin\Debug\board_st68x.map" /></Linker>
-      </Target>
-      <Target title="Release">
-        <Option output="bin\Release\board_st68x.elf" />
-        <Option object_output="obj\Release\" />
-        <Option type="0" /><Option create_hex="1" />
-        <Option compiler="armgcc_eb" /><Option projectDeviceOptionsRelation="0" />
-        <Compiler>
-          <Add option="-O2" /><Add option="-g2" />
-          <Add option="-fdata-sections" /><Add option="-ffunction-sections" />
-        </Compiler>
-        <Assembler><Add option="-Wa,--no-warn" /></Assembler>
-        <Linker><Add option="-Wl,--gc-sections" /><Add option="-Wl,-Map=bin\Release\board_st68x.map" /></Linker>
-        <ExtraCommands>
-          <Add after='arm-none-eabi-objcopy -O binary &quot;$(TARGET_OUTPUT_DIR)\$(TARGET_OUTPUT_BASENAME).elf&quot; &quot;$(TARGET_OUTPUT_DIR)\$(TARGET_OUTPUT_BASENAME).bin&quot;' />
-          <Mode before="0" /><Mode after="0" />
-        </ExtraCommands>
-      </Target>
-    </Build>
-    <Device>
-      <Add option="$device=cortex-m0" />
-      <Add option="$stack=0x0400" />
-      <Add option="$heap=0x0200" />
-      <Add option="$lscript=./stm32f091cc_flash.ld" />
-    </Device>
-    <Compiler>
-      <Add option="-std=gnu11" /><Add option="-mfloat-abi=soft" />
-      <Add option="-fno-strict-aliasing" />
-      <Add symbol="USE_HAL_DRIVER" /><Add symbol="STM32F091xC" />
-      <Add directory=".\Core\Inc" />
-      <Add directory=".\Application\App" />
-      <Add directory=".\Application\BSP" />
-      <Add directory=".\Application\Drivers" />
-      <Add directory=".\Application\Middlewares" />
-      <Add directory=".\Drivers\STM32F0xx_HAL_Driver\Inc" />
-      <Add directory=".\Drivers\STM32F0xx_HAL_Driver\Inc\Legacy" />
-      <Add directory=".\Drivers\CMSIS\Device\ST\STM32F0xx\Include" />
-      <Add directory=".\Drivers\CMSIS\Include" />
-    </Compiler>
-    <Cpp><Add option="-mfloat-abi=soft" /><Add option="-fno-strict-aliasing" /></Cpp>
-    <Linker><Add option="-eb_start_files" /><Add option="-eb_lib=n" /><Add option="-lm" /></Linker>
-    <Unit filename="Application\App\application.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Application\App\application.h" />
-    <Unit filename="Application\BSP\README.md" />
-    <Unit filename="Application\Drivers\README.md" />
-    <Unit filename="Application\Middlewares\README.md" />
-    <Unit filename="Core\Src\main.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Core\Src\stm32f0xx_it.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Core\Src\stm32f0xx_hal_msp.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Core\Src\syscalls.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Core\Src\sysmem.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Core\Src\system_stm32f0xx.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_adc.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_adc_ex.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_cortex.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_dma.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_exti.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_flash.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_flash_ex.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_gpio.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_i2c.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_i2c_ex.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_pwr.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_pwr_ex.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_rcc.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_rcc_ex.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_tim.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_tim_ex.c"><Option compilerVar="CC" /></Unit>
-    <Unit filename="startup_stm32f091xc.s"><Option compilerVar="CC" /><Option weight="0" /></Unit>
-    <Unit filename="stm32f091cc_flash.ld" />
-    <Unit filename="STM32F091x.svd" />
-    <Unit filename="board_st68_1_3_for_test.ioc" />
-    <Extensions>
-      <code_completion />
-      <debugger>
-        <target_debugging_settings target="Debug"><debug_interface description="STM32F091x.svd" options="2" reg_filter="0" probe="stlink" device="auto" speed="" bus_address="" serial="" defines="" scripts="" flash_size="" ram_size="" vcc_voltage="" verbose="4" unwind="2" rstType="0" use_jtag="false" disable_cache="false" enable_semi="false" close_eblink="false" gdb_reset="" gdb_reset_remote="" gdb_before_conn="" gdb_after_conn="" use_remote="false" ip_address="" ip_port="" path="" executable="" start_server="false" arguments="" flash_verify="false" flash_run="false" /></target_debugging_settings>
-        <target_debugging_settings target="Release"><debug_interface description="STM32F091x.svd" options="2" reg_filter="0" probe="stlink" device="auto" speed="" bus_address="" serial="" defines="" scripts="" flash_size="" ram_size="" vcc_voltage="" verbose="4" unwind="2" rstType="0" use_jtag="false" disable_cache="false" enable_semi="false" close_eblink="false" gdb_reset="" gdb_reset_remote="" gdb_before_conn="" gdb_after_conn="" use_remote="false" ip_address="" ip_port="" path="" executable="" start_server="false" arguments="" flash_verify="false" flash_run="false" /></target_debugging_settings>
-      </debugger>
-      <envvars />
-    </Extensions>
-  </Project>
+	<EmBitzVersion release="2.65" revision="0" />
+	<FileVersion major="2" minor="0" />
+	<Project>
+		<Option title="board_st68x" />
+		<Option pch_mode="2" />
+		<Option compiler="armgcc_eb" />
+		<Build>
+			<Target title="Debug">
+				<Option output="bin\Debug\board_st68x.elf" />
+				<Option object_output="obj\Debug\" />
+				<Option type="0" />
+				<Option compiler="armgcc_eb" />
+				<Option projectDeviceOptionsRelation="0" />
+				<Compiler>
+					<Add option="-Wall" />
+					<Add option="-fdata-sections" />
+					<Add option="-ffunction-sections" />
+					<Add option="-O0" />
+					<Add option="-g3" />
+					<Add symbol="DEBUG" />
+					<Add symbol="DEBUG_MODE" />
+				</Compiler>
+				<Assembler>
+					<Add option="-Wa,--gdwarf-2" />
+				</Assembler>
+				<Linker>
+					<Add option="-Wl,--gc-sections" />
+					<Add option="-Wl,-Map=bin\Debug\board_st68x.map" />
+				</Linker>
+			</Target>
+			<Target title="Release">
+				<Option output="bin\Release\board_st68x.elf" />
+				<Option object_output="obj\Release\" />
+				<Option type="0" />
+				<Option create_hex="1" />
+				<Option compiler="armgcc_eb" />
+				<Option projectDeviceOptionsRelation="0" />
+				<Compiler>
+					<Add option="-O2" />
+					<Add option="-g2" />
+					<Add option="-fdata-sections" />
+					<Add option="-ffunction-sections" />
+				</Compiler>
+				<Assembler>
+					<Add option="-Wa,--no-warn" />
+				</Assembler>
+				<Linker>
+					<Add option="-Wl,--gc-sections" />
+					<Add option="-Wl,-Map=bin\Release\board_st68x.map" />
+				</Linker>
+				<ExtraCommands>
+					<Add after='arm-none-eabi-objcopy -O binary &quot;$(TARGET_OUTPUT_DIR)\$(TARGET_OUTPUT_BASENAME).elf&quot; &quot;$(TARGET_OUTPUT_DIR)\$(TARGET_OUTPUT_BASENAME).bin&quot;' />
+					<Mode before="0" />
+					<Mode after="0" />
+				</ExtraCommands>
+			</Target>
+		</Build>
+		<Device>
+			<Add option="$device=cortex-m0" />
+			<Add option="$stack=0x0400" />
+			<Add option="$heap=0x0200" />
+			<Add option="$lscript=./stm32f091cc_flash.ld" />
+		</Device>
+		<Compiler>
+			<Add option="-std=gnu11" />
+			<Add option="-mfloat-abi=soft" />
+			<Add option="-fno-strict-aliasing" />
+			<Add symbol="USE_HAL_DRIVER" />
+			<Add symbol="STM32F091xC" />
+			<Add directory=".\Core\Inc" />
+			<Add directory=".\Application\App" />
+			<Add directory=".\Application\BSP" />
+			<Add directory=".\Application\Drivers" />
+			<Add directory=".\Application\Middlewares" />
+			<Add directory=".\Drivers\STM32F0xx_HAL_Driver\Inc" />
+			<Add directory=".\Drivers\STM32F0xx_HAL_Driver\Inc\Legacy" />
+			<Add directory=".\Drivers\CMSIS\Device\ST\STM32F0xx\Include" />
+			<Add directory=".\Drivers\CMSIS\Include" />
+		</Compiler>
+		<Cpp>
+			<Add option="-mfloat-abi=soft" />
+			<Add option="-fno-strict-aliasing" />
+		</Cpp>
+		<Linker>
+			<Add option="-eb_start_files" />
+			<Add option="-eb_lib=n" />
+			<Add option="-lm" />
+		</Linker>
+		<Unit filename="Application\App\application.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Application\App\application.h" />
+		<Unit filename="Application\BSP\README.md" />
+		<Unit filename="Application\Drivers\README.md" />
+		<Unit filename="Application\Middlewares\common_api\GenericTypeDefs.h" />
+		<Unit filename="Application\Middlewares\debug_api\debug_api.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Application\Middlewares\debug_api\debug_api.h" />
+		<Unit filename="Application\Middlewares\error_api\error_api.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Application\Middlewares\error_api\error_api.h" />
+		<Unit filename="Application\Middlewares\fifo_api\fifo_app.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Application\Middlewares\fifo_api\fifo_app.h" />
+		<Unit filename="Application\Middlewares\README.md" />
+		<Unit filename="Application\Middlewares\scheduler_api\scheduler_app.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Application\Middlewares\scheduler_api\scheduler_app.h" />
+		<Unit filename="board_st68_1_3_for_test.ioc" />
+		<Unit filename="Core\Src\main.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Core\Src\stm32f0xx_hal_msp.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Core\Src\stm32f0xx_it.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Core\Src\syscalls.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Core\Src\sysmem.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Core\Src\system_stm32f0xx.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_adc.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_adc_ex.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_cortex.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_dma.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_exti.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_flash.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_flash_ex.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_gpio.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_i2c.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_i2c_ex.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_pwr.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_pwr_ex.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_rcc.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_rcc_ex.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_tim.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_tim_ex.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="startup_stm32f091xc.s">
+			<Option compilerVar="CC" />
+			<Option weight="0" />
+		</Unit>
+		<Unit filename="stm32f091cc_flash.ld" />
+		<Unit filename="STM32F091x.svd" />
+		<Extensions>
+			<code_completion />
+			<debugger>
+				<target_debugging_settings target="Debug">
+					<debug_interface description="STM32F091x.svd" options="2" reg_filter="0" probe="stlink" device="auto" speed="" bus_address="" serial="" defines="" scripts="" flash_size="" ram_size="" vcc_voltage="" verbose="4" unwind="2" rstType="0" use_jtag="false" disable_cache="false" enable_semi="false" close_eblink="false" gdb_reset="" gdb_reset_remote="reset" gdb_before_conn="" gdb_after_conn="" use_remote="false" ip_address="" ip_port="" path="" executable="" start_server="false" arguments="" flash_verify="false" flash_run="false" />
+				</target_debugging_settings>
+				<target_debugging_settings target="Release">
+					<debug_interface description="STM32F091x.svd" options="2" reg_filter="0" probe="stlink" device="auto" speed="" bus_address="" serial="" defines="" scripts="" flash_size="" ram_size="" vcc_voltage="" verbose="4" unwind="2" rstType="0" use_jtag="false" disable_cache="false" enable_semi="false" close_eblink="false" gdb_reset="" gdb_reset_remote="reset" gdb_before_conn="" gdb_after_conn="" use_remote="false" ip_address="" ip_port="" path="" executable="" start_server="false" arguments="" flash_verify="false" flash_run="false" />
+				</target_debugging_settings>
+			</debugger>
+			<envvars />
+		</Extensions>
+	</Project>
 </EmBitz_project_file>
