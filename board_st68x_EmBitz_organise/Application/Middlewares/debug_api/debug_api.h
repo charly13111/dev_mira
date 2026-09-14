@@ -4,7 +4,7 @@
 #include "GenericTypeDefs.h"
 
 #ifdef DEBUG_MODE
-    #define PRINTF_DBG(...) //ESP_LOGI(__VA_ARGS__)
+    #define PRINTF_DBG(...) printf(__VA_ARGS__)
 #else
     #define PRINTF_DBG(...)
 #endif //DEBUG_MODE

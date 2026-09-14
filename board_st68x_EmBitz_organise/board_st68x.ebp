@@ -113,6 +113,9 @@
 		</Unit>
 		<Unit filename="Application\Middlewares\scheduler_api\scheduler_app.h" />
 		<Unit filename="board_st68_1_3_for_test.ioc" />
+		<Unit filename="Core\Inc\main.h" />
+		<Unit filename="Core\Inc\stm32f0xx_hal_conf.h" />
+		<Unit filename="Core\Inc\stm32f0xx_it.h" />
 		<Unit filename="Core\Src\main.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -131,6 +134,42 @@
 		<Unit filename="Core\Src\system_stm32f0xx.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_adc.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_adc_ex.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_cortex.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_def.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_dma.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_dma_ex.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_exti.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_flash.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_flash_ex.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_gpio.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_gpio_ex.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_i2c.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_i2c_ex.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_pwr.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_pwr_ex.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_rcc.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_rcc_ex.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_tim.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_tim_ex.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_uart.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_hal_uart_ex.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_ll_adc.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_ll_bus.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_ll_cortex.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_ll_crs.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_ll_dma.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_ll_exti.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_ll_gpio.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_ll_pwr.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_ll_rcc.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_ll_system.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_ll_tim.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_ll_usart.h" />
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Inc\stm32f0xx_ll_utils.h" />
 		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -180,6 +219,12 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_tim_ex.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_uart.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Drivers\STM32F0xx_HAL_Driver\Src\stm32f0xx_hal_uart_ex.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="startup_stm32f091xc.s">
