@@ -122,6 +122,7 @@ void PendSV_Handler(void)
 /**
   * @brief This function handles System tick timer.
   */
+#include "scheduler_app.h"
 void SysTick_Handler(void)
 {
   /* USER CODE BEGIN SysTick_IRQn 0 */
@@ -129,7 +130,7 @@ void SysTick_Handler(void)
   /* USER CODE END SysTick_IRQn 0 */
   HAL_IncTick();
   /* USER CODE BEGIN SysTick_IRQn 1 */
-
+    main_scheduler_ticks_event();
   /* USER CODE END SysTick_IRQn 1 */
 }
 

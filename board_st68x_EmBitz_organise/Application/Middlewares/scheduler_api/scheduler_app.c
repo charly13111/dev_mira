@@ -67,7 +67,16 @@ void scheduler_init(void)
     }
     PRINTF_DBG("scheduler_init() OK!\n\p");
 }
-
+/**
+  * @brief increment Ticks
+  * @param
+  * @note
+  * @retval
+  */
+void main_scheduler_ticks_event(void)
+{
+    _MSG_FROM_IT(_MSG_OSTIMER_ACTION);
+}
 /**
   * @brief create and launch a task managed by the scheduler
   * @param

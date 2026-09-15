@@ -53,7 +53,7 @@ extern void interrupt_sys_producteur(U8 u8Msg);
 extern void main_sys_ostimer_wait(U16 uTime2Wait);
 extern void scheduler_init(void);
 extern U8 all_sys_consommateur(void);
-
+extern void main_scheduler_ticks_event(void);
 #endif //__SCHEDULER_API_
 
 /*EOF*/
