@@ -3,6 +3,7 @@
 
 #include "GenericTypeDefs.h"
 #include "board_config.h"
+#include "debug_api.h"
 
 typedef enum
 {

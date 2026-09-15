@@ -51,6 +51,16 @@ void application_init(void)
     scheduler_init();
 }
 
+void app_display_time(void)
+{
+    const char *jour_semaine[]={"Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"};
+    //Assert du jour pour ne pas occasionner des débordement mémoire
+    if(sTimeNow.Jour>=_LUNDI && sTimeNow.Jour<=_DIMANCHE)
+    {
+        PRINTF_DBG("j:%s h:%d:%d:%d!\n\r",jour_semaine[sTimeNow.Jour],sTimeNow.Heures,sTimeNow.Minutes,sTimeNow.Secondes);
+    }
+}
+
 void application_process(void)
 {
     /* Traitement cooperatif appele en continu depuis main(). */
@@ -67,10 +77,13 @@ void application_process(void)
                 u32TicksCounter=0;
                 _MSG_NOTIFY(_MSG_SECOND_EVT);
             }
-            output_toggle(WSIO_TP0);
+            //output_toggle(WSIO_TP0);
             break;
         case _MSG_SECOND_EVT:
             SYS_Time_Update();
+            output_high(WSIO_TP0);
+            app_display_time();
+            output_low(WSIO_TP0);
             break;
         case _MSG_MINUTE_EVT:
             _NOP();
