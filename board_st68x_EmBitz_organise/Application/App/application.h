@@ -2,6 +2,7 @@
 #define APPLICATION_H
 
 #include "GenericTypeDefs.h"
+#include "board_config.h"
 
 typedef enum
 {

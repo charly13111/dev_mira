@@ -67,6 +67,7 @@ void application_process(void)
                 u32TicksCounter=0;
                 _MSG_NOTIFY(_MSG_SECOND_EVT);
             }
+            output_toggle(WSIO_TP0);
             break;
         case _MSG_SECOND_EVT:
             SYS_Time_Update();

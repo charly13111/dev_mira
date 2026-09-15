@@ -2,6 +2,7 @@
 #define __GENERIC_TYPE_DEFS_H_
 
 #include <string.h>
+#include "main.h"
 
 #define SCLASS volatile
 #define SCLASS_STATIC static
@@ -43,6 +44,11 @@ typedef struct s_Flag
 #define _WS_ENTER(X) {}
 #define _UNUSED_VAR(_VAR) {_VAR=_VAR;}
 #define _NOP() {U8 u8LocalValue=0;_UNUSED_VAR(u8LocalValue);}
+
+#define output_toggle(X)		HAL_GPIO_TogglePin(X)
+#define output_high(X)     HAL_GPIO_WritePin(X,GPIO_PIN_SET)
+#define output_low(X)      HAL_GPIO_WritePin(X,GPIO_PIN_RESET)
+#define input_state     HAL_GPIO_ReadPin
 
 /******/
 
