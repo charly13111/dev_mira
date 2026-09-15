@@ -48,6 +48,7 @@ void SYS_Time_Update(void)
 void application_init(void)
 {
     /* Initialisation de la logique applicative du thermostat. */
+    debug_trace_init();
     scheduler_init();
 }
 
@@ -99,6 +100,10 @@ void application_process(void)
         case _MSG_MCU_REBOOT:
             break;
         case _MSG_EE_SAVE_ALL:
+            break;
+        case _MSG_NOTHING:
+            //Quand on a le temps
+            dbg_trace_consommateur();
             break;
         default :
             break;
