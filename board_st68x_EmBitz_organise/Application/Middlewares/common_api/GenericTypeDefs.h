@@ -41,8 +41,8 @@ typedef struct s_Flag
 #endif
 
 #define _WS_ENTER(X) {}
-
 #define _UNUSED_VAR(_VAR) {_VAR=_VAR;}
+#define _NOP() {U8 u8LocalValue=0;_UNUSED_VAR(u8LocalValue);}
 
 /******/
 

@@ -62,7 +62,7 @@ void application_process(void)
     {
         case _MSG_OSTIMER_ACTION:
             u32TicksCounter++;
-            if(u32TicksCounter>=60000L)
+            if(u32TicksCounter>=1000L)
             {
                 u32TicksCounter=0;
                 _MSG_NOTIFY(_MSG_SECOND_EVT);
@@ -72,6 +72,7 @@ void application_process(void)
             SYS_Time_Update();
             break;
         case _MSG_MINUTE_EVT:
+            _NOP();
             break;
         case _MSG_HOURLY_EVT:
             break;
