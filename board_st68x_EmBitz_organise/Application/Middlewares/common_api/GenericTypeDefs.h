@@ -40,33 +40,7 @@ typedef struct s_Flag
 #define NULL 0
 #endif
 
-#define ROM
-
-/** Macro **/
-/*#define output_toggle(__X,__Y)					__X->ODR ^= (U8)__Y
-#define output_high(__X,__Y)     (__X->ODR |= (U8)__Y)
-#define output_low(__X,__Y)       (__X->ODR &= (U8)(~__Y))
-#define input_state(__X,__Y)        ((U8)__X->IDR) & __Y */
-#define output_toggle(X)		{if(GPIO_ReadInputDataBit(X)==Bit_SET){GPIO_ResetBits(X);}else{GPIO_SetBits(X);}}
-#define output_high(X)		{GPIO_SetBits(X);}
-#define output_low(X)		{GPIO_ResetBits(X);}
-#define input_state(X)     GPIO_ReadInputDataBit(X)
-#define output_port_setvalue(X,Y) {}
-#define input_port_getvalue 0
-
-#define ws_memcpy(prt1,prt2,size1) memcpy((void*)prt1,(void*)prt2,size1)
-#define ws_memcmp(prt1,prt2,size1)  memcmp((void*)prt1,(void*)prt2,size1)
-#define ws_memset(prt1,value1,size1)  memset((void*)prt1,value1,size1)
-#define ws_memmove(prt1,prt2,size1) memmove((void*)prt1,(void*)prt2,size1)
-
 #define _WS_ENTER(X) {}
-
-#ifdef _USE_DBG_PRINTF
-	#include <stdio.h>
-	#define DBG_PRINTF(...) printf(__VA_ARGS__)
-#else
-	#define DBG_PRINTF(...)
-#endif //_USE_DBG_PRINTF
 
 #define _UNUSED_VAR(_VAR) {_VAR=_VAR;}
 
