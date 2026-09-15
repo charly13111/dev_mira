@@ -1,5 +1,6 @@
 #include "application.h"
 #include "scheduler_app.h"
+#include "thermostat.h"
 
 t_Time sTimeNow;
 
@@ -50,6 +51,7 @@ void application_init(void)
     /* Initialisation de la logique applicative du thermostat. */
     debug_trace_init();
     scheduler_init();
+    thermo_app_init();
 }
 
 void app_display_time(void)
@@ -60,6 +62,7 @@ void app_display_time(void)
     {
         PRINTF_DBG("j:%s h:%d:%d:%d!\n\r",jour_semaine[sTimeNow.Jour],sTimeNow.Heures,sTimeNow.Minutes,sTimeNow.Secondes);
     }
+
 }
 
 void application_process(void)
@@ -73,7 +76,7 @@ void application_process(void)
     {
         case _MSG_OSTIMER_ACTION:
             u32TicksCounter++;
-            if(u32TicksCounter>=1000L)
+            if(u32TicksCounter>=(1000L/_SCHEDULER_TICKS_STEP_MS))
             {
                 u32TicksCounter=0;
                 _MSG_NOTIFY(_MSG_SECOND_EVT);
@@ -82,9 +85,9 @@ void application_process(void)
             break;
         case _MSG_SECOND_EVT:
             SYS_Time_Update();
-            output_high(WSIO_TP0);
-            app_display_time();
-            output_low(WSIO_TP0);
+            //output_high(WSIO_TP0);
+                app_display_time();
+            //output_low(WSIO_TP0);
             break;
         case _MSG_MINUTE_EVT:
             _NOP();
@@ -104,6 +107,7 @@ void application_process(void)
         case _MSG_NOTHING:
             //Quand on a le temps
             dbg_trace_consommateur();
+            main_sys_task_scheduler(); // Appel des tâches
             break;
         default :
             break;

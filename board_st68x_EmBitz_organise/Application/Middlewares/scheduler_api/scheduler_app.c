@@ -75,7 +75,14 @@ void scheduler_init(void)
   */
 void main_scheduler_ticks_event(void)
 {
-    _MSG_FROM_IT(_MSG_OSTIMER_ACTION);
+    static U8 u8LocalCount = _SCHEDULER_TICKS_STEP_MS;
+
+    u8LocalCount--;
+    if(u8LocalCount==0)
+    {
+        _MSG_FROM_IT(_MSG_OSTIMER_ACTION);
+        u8LocalCount = _SCHEDULER_TICKS_STEP_MS;
+    }
 }
 /**
   * @brief create and launch a task managed by the scheduler

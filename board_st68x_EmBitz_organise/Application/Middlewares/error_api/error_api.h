@@ -4,6 +4,8 @@
 #define _FIFO_ERR_TAG 0x00000000
 #define _SCHEDULER_ERR_TAG 0x00000100
 #define _DBG_ERR_TAG 0x00000200
+#define _APP_ERR_TAG 0x00000300
+#define _THERMO_ERR_TAG 0x00000400
 
 #include "GenericTypeDefs.h"
 

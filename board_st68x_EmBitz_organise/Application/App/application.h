@@ -26,7 +26,6 @@ typedef struct s_Time
   U8 Heures;
   U8 Minutes;
   U8 Secondes;
-  U8 TimeAutoUpdate;
 } t_Time ;
 
 void application_init(void);

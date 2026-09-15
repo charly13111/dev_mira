@@ -43,7 +43,6 @@ typedef struct
 	type_CallBack_p CallBack_p;
 } sys_task_t;
 
-
 extern void main_sys_task_create(sys_task_t *sys_task_p);
 extern void main_sys_fast_task_scheduler(void);
 extern void main_sys_task_scheduler(void);
