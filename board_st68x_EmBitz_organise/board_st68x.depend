@@ -1,0 +1,318 @@
+# depslib dependency file v1.0
+1789394188 source:d:\dev\dev_mira\board_st68x_embitz_organise\startup_stm32f091xc.s
+
+1789469746 source:d:\dev\dev_mira\board_st68x_embitz_organise\application\middlewares\debug_api\debug_api.c
+	"debug_api.h"
+	<sys/unistd.h>
+	"stm32f0xx_hal.h"
+	"fifo_app.h"
+	"error_api.h"
+
+1789469245 d:\dev\dev_mira\board_st68x_embitz_organise\application\middlewares\debug_api\debug_api.h
+	"GenericTypeDefs.h"
+
+1789465042 d:\dev\dev_mira\board_st68x_embitz_organise\application\middlewares\common_api\generictypedefs.h
+	<string.h>
+	"main.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal.h
+	"stm32f0xx_hal_conf.h"
+
+1789398796 d:\dev\dev_mira\board_st68x_embitz_organise\core\inc\stm32f0xx_hal_conf.h
+	"stm32f0xx_hal_rcc.h"
+	"stm32f0xx_hal_gpio.h"
+	"stm32f0xx_hal_exti.h"
+	"stm32f0xx_hal_dma.h"
+	"stm32f0xx_hal_cortex.h"
+	"stm32f0xx_hal_adc.h"
+	"stm32f0xx_hal_can.h"
+	"stm32f0xx_hal_cec.h"
+	"stm32f0xx_hal_comp.h"
+	"stm32f0xx_hal_crc.h"
+	"stm32f0xx_hal_dac.h"
+	"stm32f0xx_hal_flash.h"
+	"stm32f0xx_hal_i2c.h"
+	"stm32f0xx_hal_i2s.h"
+	"stm32f0xx_hal_irda.h"
+	"stm32f0xx_hal_iwdg.h"
+	"stm32f0xx_hal_pcd.h"
+	"stm32f0xx_hal_pwr.h"
+	"stm32f0xx_hal_rtc.h"
+	"stm32f0xx_hal_smartcard.h"
+	"stm32f0xx_hal_smbus.h"
+	"stm32f0xx_hal_spi.h"
+	"stm32f0xx_hal_tim.h"
+	"stm32f0xx_hal_tsc.h"
+	"stm32f0xx_hal_uart.h"
+	"stm32f0xx_hal_usart.h"
+	"stm32f0xx_hal_wwdg.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_rcc.h
+	"stm32f0xx_hal_def.h"
+	"stm32f0xx_hal_rcc_ex.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_def.h
+	"stm32f0xx.h"
+	"Legacy/stm32_hal_legacy.h"
+	<stddef.h>
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\cmsis\device\st\stm32f0xx\include\stm32f0xx.h
+	"stm32f030x6.h"
+	"stm32f030x8.h"
+	"stm32f031x6.h"
+	"stm32f038xx.h"
+	"stm32f042x6.h"
+	"stm32f048xx.h"
+	"stm32f051x8.h"
+	"stm32f058xx.h"
+	"stm32f070x6.h"
+	"stm32f070xb.h"
+	"stm32f071xb.h"
+	"stm32f072xb.h"
+	"stm32f078xx.h"
+	"stm32f091xc.h"
+	"stm32f098xx.h"
+	"stm32f030xc.h"
+	"stm32f0xx_hal.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\cmsis\device\st\stm32f0xx\include\stm32f091xc.h
+	"core_cm0.h"
+	"system_stm32f0xx.h"
+	<stdint.h>
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\cmsis\include\core_cm0.h
+	<stdint.h>
+	"cmsis_version.h"
+	"cmsis_compiler.h"
+
+1789394188 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\cmsis\include\cmsis_version.h
+
+1789394188 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\cmsis\include\cmsis_compiler.h
+	<stdint.h>
+	"cmsis_armcc.h"
+	"cmsis_armclang.h"
+	"cmsis_gcc.h"
+	<cmsis_iccarm.h>
+	<cmsis_ccs.h>
+	<cmsis_csm.h>
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\cmsis\include\cmsis_armcc.h
+
+1789394188 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\cmsis\include\cmsis_armclang.h
+	<arm_compat.h>
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\cmsis\include\cmsis_gcc.h
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\cmsis\include\cmsis_iccarm.h
+	"iccarm_builtin.h"
+	<intrinsics.h>
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\cmsis\device\st\stm32f0xx\include\system_stm32f0xx.h
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\legacy\stm32_hal_legacy.h
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_rcc_ex.h
+	"stm32f0xx_hal_def.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_gpio.h
+	"stm32f0xx_hal_def.h"
+	"stm32f0xx_hal_gpio_ex.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_gpio_ex.h
+	"stm32f0xx_hal_def.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_exti.h
+	"stm32f0xx_hal_def.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_dma.h
+	"stm32f0xx_hal_def.h"
+	"stm32f0xx_hal_dma_ex.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_dma_ex.h
+	"stm32f0xx_hal_def.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_cortex.h
+	"stm32f0xx_hal_def.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_adc.h
+	"stm32f0xx_hal_def.h"
+	"stm32f0xx_hal_adc_ex.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_adc_ex.h
+	"stm32f0xx_hal_def.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_flash.h
+	"stm32f0xx_hal_def.h"
+	"stm32f0xx_hal_flash_ex.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_flash_ex.h
+	"stm32f0xx_hal_def.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_i2c.h
+	"stm32f0xx_hal_def.h"
+	"stm32f0xx_hal_i2c_ex.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_i2c_ex.h
+	"stm32f0xx_hal_def.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_pwr.h
+	"stm32f0xx_hal_def.h"
+	"stm32f0xx_hal_pwr_ex.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_pwr_ex.h
+	"stm32f0xx_hal_def.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_tim.h
+	"stm32f0xx_hal_def.h"
+	"stm32f0xx_hal_tim_ex.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_tim_ex.h
+	"stm32f0xx_hal_def.h"
+
+1787587486 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_uart.h
+	"stm32f0xx_hal_def.h"
+	"stm32f0xx_hal_uart_ex.h"
+
+1787587486 d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\inc\stm32f0xx_hal_uart_ex.h
+	"stm32f0xx_hal_def.h"
+
+1789397047 source:d:\dev\dev_mira\board_st68x_embitz_organise\application\middlewares\error_api\error_api.c
+	"error_api.h"
+
+1789477481 d:\dev\dev_mira\board_st68x_embitz_organise\application\middlewares\error_api\error_api.h
+	"GenericTypeDefs.h"
+
+1789396432 source:d:\dev\dev_mira\board_st68x_embitz_organise\application\middlewares\fifo_api\fifo_app.c
+	"fifo_app.h"
+	"error_api.h"
+	<string.h>
+	<stdlib.h>
+
+1789395462 d:\dev\dev_mira\board_st68x_embitz_organise\application\middlewares\fifo_api\fifo_app.h
+	"GenericTypeDefs.h"
+	"freertos/FreeRTOS.h"
+	"freertos/queue.h"
+	"freertos/semphr.h"
+
+1789483677 source:d:\dev\dev_mira\board_st68x_embitz_organise\application\middlewares\scheduler_api\scheduler_app.c
+	"scheduler_app.h"
+	"fifo_app.h"
+	"error_api.h"
+	"debug_api.h"
+
+1789479903 d:\dev\dev_mira\board_st68x_embitz_organise\application\middlewares\scheduler_api\scheduler_app.h
+	"GenericTypeDefs.h"
+
+1789398834 source:d:\dev\dev_mira\board_st68x_embitz_organise\core\src\main.c
+	"main.h"
+	"application.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\core\inc\main.h
+	"stm32f0xx_hal.h"
+
+1789478597 d:\dev\dev_mira\board_st68x_embitz_organise\application\app\application.h
+	"GenericTypeDefs.h"
+	"board_config.h"
+	"debug_api.h"
+
+1789398845 source:d:\dev\dev_mira\board_st68x_embitz_organise\core\src\stm32f0xx_hal_msp.c
+	"main.h"
+
+1789459765 source:d:\dev\dev_mira\board_st68x_embitz_organise\core\src\stm32f0xx_it.c
+	"main.h"
+	"stm32f0xx_it.h"
+	"scheduler_app.h"
+
+1789394189 d:\dev\dev_mira\board_st68x_embitz_organise\core\inc\stm32f0xx_it.h
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\core\src\syscalls.c
+	<sys/stat.h>
+	<stdlib.h>
+	<errno.h>
+	<stdio.h>
+	<signal.h>
+	<time.h>
+	<sys/time.h>
+	<sys/times.h>
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\core\src\sysmem.c
+	<errno.h>
+	<stdint.h>
+	<stddef.h>
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\core\src\system_stm32f0xx.c
+	"stm32f0xx.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_adc.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_adc_ex.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_cortex.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_dma.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_exti.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_flash.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_flash_ex.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_gpio.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_i2c.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_i2c_ex.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_pwr.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_pwr_ex.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_rcc.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_rcc_ex.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_tim.c
+	"stm32f0xx_hal.h"
+
+1789394189 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_tim_ex.c
+	"stm32f0xx_hal.h"
+
+1787587486 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_uart.c
+	"stm32f0xx_hal.h"
+
+1787587486 source:d:\dev\dev_mira\board_st68x_embitz_organise\drivers\stm32f0xx_hal_driver\src\stm32f0xx_hal_uart_ex.c
+	"stm32f0xx_hal.h"
+
+1789569073 source:d:\dev\dev_mira\board_st68x_embitz_organise\application\app\application.c
+	"application.h"
+	"scheduler_app.h"
+	"thermostat.h"
+
+1789462864 d:\dev\dev_mira\board_st68x_embitz_organise\application\bsp\board_config.h
+	"main.h"
+	"GenericTypeDefs.h"
+
+1789483129 source:d:\dev\dev_mira\board_st68x_embitz_organise\application\app\thermostat.c
+	"thermostat.h"
+	"scheduler_app.h"
+
+1789478832 d:\dev\dev_mira\board_st68x_embitz_organise\application\app\thermostat.h
+	"application.h"
+
