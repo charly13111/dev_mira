@@ -14,7 +14,7 @@
 #include "fifo_app.h"
 #include "error_api.h"
 
-extern UART_HandleTypeDef huart1;
+extern UART_HandleTypeDef huart2;
 
 s16 dbg_trace_uart_transmit(char *data, int length);
 
@@ -93,7 +93,7 @@ s16 dbg_trace_uart_transmit(char *data, int length)
     HAL_StatusTypeDef status;
 
     status = HAL_UART_Transmit(
-        &huart1,
+        &huart2,
         (uint8_t *)data,
         (uint16_t)length,
         100U

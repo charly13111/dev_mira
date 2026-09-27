@@ -69,10 +69,6 @@ void Error_Handler(void);
 #define AN_PILOT_GPIO_Port GPIOA
 #define AN_CASE_T_Pin GPIO_PIN_1
 #define AN_CASE_T_GPIO_Port GPIOA
-#define AN_AMB_T_Pin GPIO_PIN_2
-#define AN_AMB_T_GPIO_Port GPIOA
-#define AN_VAC_ELEM_Pin GPIO_PIN_3
-#define AN_VAC_ELEM_GPIO_Port GPIOA
 #define AN_DET_PRES_Pin GPIO_PIN_4
 #define AN_DET_PRES_GPIO_Port GPIOA
 #define COM1_Pin GPIO_PIN_5
