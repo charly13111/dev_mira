@@ -3,6 +3,17 @@
 
 #include "GenericTypeDefs.h"
 
+#define _MAIN_SYS_TASK_MAX_NBR 10
+
+//Task List
+typedef struct
+{
+	U16 u16Timer;
+	U16 u16Reload;
+	type_CallBack_p CallBack_p;
+} sys_task_t;
+
+extern void scheduler_init(void);
 
 #endif //__SCHEDULER_API_
 

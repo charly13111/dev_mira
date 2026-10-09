@@ -21,7 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "GenericTypeDefs.h"
+#include "scheduler_app.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
