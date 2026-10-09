@@ -40,6 +40,7 @@ extern void scheduler_init(void);
 extern void main_sys_task_create(sys_task_t *sys_task_p);
 extern void main_sys_task_timer(void);
 extern void main_sys_task_scheduler(void);
+extern void main_sys_producteur(U8 u8Msg);
 
 #define _MSG_NOTIFY(X) main_sys_producteur(X)
 

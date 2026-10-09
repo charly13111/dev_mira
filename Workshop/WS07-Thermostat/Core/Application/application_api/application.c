@@ -5,7 +5,61 @@
 #include "board_app.h"
 
 static uint32_t last_tick;
+t_Time sTimeNow;
 
+/**
+  * @brief Every seconde Task
+  * @param
+  * @note called every second
+  * @retval
+  */
+void One_Sec_Task(void *arg_p)
+{
+	(void)arg_p;
+	main_sys_producteur(_MSG_SECOND_EVT);
+}
+/**
+  * @brief Time manager
+  * @param
+  * @note called every second
+  * @retval
+  */
+void SYS_Time_Update(void)
+{
+  //Mise   jour des secondes
+
+  _WS_ENTER(2);
+	sTimeNow.Secondes++;
+  if(sTimeNow.Secondes == 60)
+  {
+    sTimeNow.Secondes=0;
+    //Mise   jour des minutes
+    sTimeNow.Minutes++;
+    if(sTimeNow.Minutes == 60)
+    {
+      sTimeNow.Minutes=0;
+      //Mise   jour des heures
+      sTimeNow.Heures++;
+      if(sTimeNow.Heures == 24)
+      {
+        _MSG_NOTIFY(_MSG_DAILY_EVT);
+
+        sTimeNow.Heures = 0;
+        //Mise   jour du jour de la semaines
+        if(sTimeNow.Jour==_DIMANCHE)
+        {
+          sTimeNow.Jour = _LUNDI;
+
+          _MSG_NOTIFY(_MSG_WEEKLY_EVT);
+        }
+        else
+          sTimeNow.Jour++;
+       }
+       _MSG_NOTIFY(_MSG_HOURLY_EVT);
+     }
+    _MSG_NOTIFY(_MSG_MINUTE_EVT);
+  }
+}
 /**
   * @brief init all app features
   * @param
@@ -21,6 +75,9 @@ void application_init(void)
 
 	/* après scheduler_init() */
 	last_tick = HAL_GetTick();
+
+	static sys_task_t one_sec_tsk= {0,(U16)(_SCHEDULER_1_SEC),(type_CallBack_p)One_Sec_Task}; // !!! important que cela soit en static si dans une fct !!!
+	main_sys_task_create(&one_sec_tsk); // Création d'une tâche de période 1 Seconde
 }
 /**
   * @brief main app process
@@ -30,12 +87,44 @@ void application_init(void)
   */
 void application_process(void)
 {
-	uint32_t now = HAL_GetTick();
-	if ((uint32_t)(now - last_tick) >= _SCHEDULER_TICKS_STEP_MS)
+	/* Traitement cooperatif appele en continu depuis main(). */
+	U8 u8NewMsg;
+	extern U8 all_sys_consommateur(void);
+	u8NewMsg = all_sys_consommateur();
+	switch(u8NewMsg)
 	{
-	  last_tick = now;
-	  main_sys_task_timer();
+		case _MSG_OSTIMER_ACTION:
+			uint32_t now = HAL_GetTick();
+			if ((uint32_t)(now - last_tick) >= _SCHEDULER_TICKS_STEP_MS)
+			{
+			  last_tick = now;
+			  main_sys_task_timer();
+			}
+			break;
+		case _MSG_SECOND_EVT:
+			SYS_Time_Update();
+			break;
+		case _MSG_MINUTE_EVT:
+			_NOP();
+			break;
+		case _MSG_HOURLY_EVT:
+			break;
+		case _MSG_DAILY_EVT:
+			break;
+		case _MSG_WEEKLY_EVT:
+			break;
+		case _MSG_ADC_EOC:
+			break;
+		case _MSG_MCU_REBOOT:
+			break;
+		case _MSG_EE_SAVE_ALL:
+			break;
+		case _MSG_NOTHING:
+			main_sys_task_scheduler();
+			board_polling();
+			break;
+		default :
+			break;
 	}
-	main_sys_task_scheduler();
-	board_polling();
 }
+	/*EOF*/
