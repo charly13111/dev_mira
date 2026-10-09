@@ -31,7 +31,7 @@ void application_init(void)
 void application_process(void)
 {
 	uint32_t now = HAL_GetTick();
-	if ((uint32_t)(now - last_tick) >= 10U)
+	if ((uint32_t)(now - last_tick) >= _SCHEDULER_TICKS_STEP_MS)
 	{
 	  last_tick = now;
 	  main_sys_task_timer();

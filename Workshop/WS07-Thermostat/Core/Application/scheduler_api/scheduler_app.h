@@ -4,6 +4,10 @@
 #include "GenericTypeDefs.h"
 
 #define _MAIN_SYS_TASK_MAX_NBR 10
+#define _SCHEDULER_TICKS_STEP_MS 10U
+#define _SCHEDULER_50_MS ((1000/_SCHEDULER_TICKS_STEP_MS)/20)
+#define _SCHEDULER_200_MS ((1000/_SCHEDULER_TICKS_STEP_MS)/5)
+#define _SCHEDULER_1_SEC ((1000/_SCHEDULER_TICKS_STEP_MS))
 
 //Msg list
 typedef enum
@@ -36,6 +40,8 @@ extern void scheduler_init(void);
 extern void main_sys_task_create(sys_task_t *sys_task_p);
 extern void main_sys_task_timer(void);
 extern void main_sys_task_scheduler(void);
+
+#define _MSG_NOTIFY(X) main_sys_producteur(X)
 
 #endif //__SCHEDULER_API_
 

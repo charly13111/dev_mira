@@ -22,7 +22,33 @@
 sys_task_t *sys_task_array_p[_MAIN_SYS_TASK_MAX_NBR]={NULL};
 //Msg Event
 static SchEvtMsg_e sCurrentMsg=_MSG_NOTHING;
+/**
+  * @brief check if a event is flaged
+  * @param
+  * @note
+  * @retval
+  */
+U8 all_sys_consommateur(void)
+{
+    U8 u8NewMsg = (U8)_MSG_NOTHING;
 
+    if (sCurrentMsg != _MSG_NOTHING)
+    {
+        return (U8)u8NewMsg;
+    }
+
+    return (U8)_MSG_NOTHING;
+}
+/**
+  * @brief set a flag (msg)
+  * @param u8Msg -> new message
+  * @note message from fct from no IT subroutine
+  * @retval
+  */
+void main_sys_producteur(U8 u8Msg)
+{
+	sCurrentMsg = (SchEvtMsg_e)u8Msg;
+}
 /**
   * @brief init all scheduler parameters
   * @param

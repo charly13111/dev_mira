@@ -3,7 +3,7 @@
 
 void PID_Reg_Task(void *arg_p);
 
-static sys_task_t pid_reg_tsk= {0,(U16)(100),(type_CallBack_p)PID_Reg_Task};
+static sys_task_t pid_reg_tsk= {0,(U16)(_SCHEDULER_1_SEC),(type_CallBack_p)PID_Reg_Task};
 
 void thermo_app_init(void)
 {
