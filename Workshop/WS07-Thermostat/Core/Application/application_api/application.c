@@ -3,6 +3,9 @@
 #include "scheduler_app.h"
 #include "thermostat.h"
 #include "board_app.h"
+
+static uint32_t last_tick;
+
 /**
   * @brief init all app features
   * @param
@@ -15,6 +18,9 @@ void application_init(void)
 	board_init();
 	scheduler_init();
 	thermo_app_init();
+
+	/* après scheduler_init() */
+	last_tick = HAL_GetTick();
 }
 /**
   * @brief main app process
@@ -24,5 +30,12 @@ void application_init(void)
   */
 void application_process(void)
 {
+	uint32_t now = HAL_GetTick();
+	if ((uint32_t)(now - last_tick) >= 10U)
+	{
+	  last_tick = now;
+	  main_sys_task_timer();
+	}
+	main_sys_task_scheduler();
 	board_polling();
 }

@@ -13,7 +13,8 @@ __IO uint32_t BspButtonState = BUTTON_RELEASED;
 void board_init(void)
 {
   /* Initialize leds */
-
+	if (BSP_LED_Init(LED_GREEN) != BSP_ERROR_NONE)
+	  Error_Handler();
   /* Initialize USER push-button, will be used to trigger an interrupt each time it's pressed.*/
   BSP_PB_Init(BUTTON_USER, BUTTON_MODE_EXTI);
 

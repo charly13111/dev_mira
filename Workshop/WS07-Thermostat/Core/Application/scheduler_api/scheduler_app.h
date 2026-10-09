@@ -5,6 +5,25 @@
 
 #define _MAIN_SYS_TASK_MAX_NBR 10
 
+//Msg list
+typedef enum
+{
+  _MSG_NOTHING=0,
+  _MSG_OSTIMER_ACTION,
+  _MSG_DSP_ACTION,
+  _MSG_SECOND_EVT,
+  _MSG_MINUTE_EVT,
+  _MSG_HOURLY_EVT,
+  _MSG_DAILY_EVT,
+  _MSG_WEEKLY_EVT,
+  _MSG_LONG_EVT,
+  _MSG_ADC_EOC,
+  _MSG_MCU_REBOOT,
+  _MSG_MCU_REBOOT_DELAYED,
+  _MSG_EE_SAVE_ALL,
+  _MSG_LAST_ALLOWED
+} SchEvtMsg_e;
+
 //Task List
 typedef struct
 {
