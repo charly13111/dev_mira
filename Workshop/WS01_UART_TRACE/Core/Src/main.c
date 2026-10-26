@@ -22,7 +22,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "ws5_state.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -166,6 +166,11 @@ int main(void)
 		}
 	}
     /* USER CODE BEGIN 3 */
+	{
+		// WS5
+		//appel de ws5_read_missing() depuis main.c contenue dans ws5_state.c
+		uint32_t u32Toto = ws5_read_missing();
+	}
   }
   /* USER CODE END 3 */
 }
