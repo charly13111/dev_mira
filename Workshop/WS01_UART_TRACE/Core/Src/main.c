@@ -23,6 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "ws5_state.h"
+#include "ws5_probe.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -110,6 +111,15 @@ void workshop3and4(void)
 	update_init();
 
 }
+
+void workshop5(void)
+{
+	ws5_reset();
+	ws5_tick();
+	ws5_get_events();
+	ws5_sum_plain();
+	ws5_sum_volatile();
+}
 /* USER CODE END 0 */
 
 /**
@@ -145,6 +155,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
   workshop1and2();
   workshop3and4();
+  workshop5();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -166,11 +177,6 @@ int main(void)
 		}
 	}
     /* USER CODE BEGIN 3 */
-	{
-		// WS5
-		//appel de ws5_read_missing() depuis main.c contenue dans ws5_state.c
-		uint32_t u32Toto = ws5_read_missing();
-	}
   }
   /* USER CODE END 3 */
 }

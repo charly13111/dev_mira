@@ -33,7 +33,7 @@ void ws5_tick(void)
 // Publique possible : à déclarer dans *.h
 uint32_t ws5_get_events(void)
 {
-    return ws5_events;
+    return ws5_events; // Permet de récupérer une valeur privée (static)
 }
 
 uint32_t ws5_missing; // Ne pas le déclarer en externe car il n'existe nul part  !!!
