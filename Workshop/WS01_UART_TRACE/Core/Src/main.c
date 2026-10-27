@@ -121,6 +121,7 @@ void workshop5(void)
 	_UNUSED(u32toto);
 	ws5_sum_plain();
 	ws5_sum_volatile();
+	ws5_read_missing();
 }
 /* USER CODE END 0 */
 

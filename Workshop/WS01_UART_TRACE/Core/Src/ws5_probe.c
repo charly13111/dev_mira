@@ -1,7 +1,12 @@
 #include "ws5_probe.h"
 #include "ws5_state.h"
 
-uint32_t ws5_shadow = 0U;
+extern uint32_t ws5_missing;
+
+uint32_t ws5_read_missing(void)
+{
+	return ws5_missing;
+}
 
 uint32_t ws5_sum_plain(void)
 {
