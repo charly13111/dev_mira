@@ -122,6 +122,9 @@ void workshop5(void)
 	ws5_sum_plain();
 	ws5_sum_volatile();
 	ws5_read_missing();
+	//ws5_limit = 5U; // WS5_16: Valeur impossible à modifiée car "const", uniquement en lecture
+	uint32_t input = 5U;
+	(void)ws5_add_limit(&input);
 }
 /* USER CODE END 0 */
 

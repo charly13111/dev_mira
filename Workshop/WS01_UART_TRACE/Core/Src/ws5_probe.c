@@ -1,12 +1,6 @@
 #include "ws5_probe.h"
 #include "ws5_state.h"
-
-extern uint32_t ws5_missing;
-
-uint32_t ws5_read_missing(void)
-{
-	return ws5_missing;
-}
+#include "main.h"
 
 uint32_t ws5_sum_plain(void)
 {
@@ -24,11 +18,15 @@ uint32_t ws5_sum_volatile(void)
 
 uint32_t ws5_add_limit(const uint32_t *value)
 {
-    return *value + ws5_limit;
+	//*value = 8U; // WS5_17: valeur non modifiable car const uint32_t *
+	return *value + ws5_limit;
 }
 
 void ws5_increase_shadow(void)
 {
-    uint32_t * const fixed_pointer = &ws5_shadow;
-    ++(*fixed_pointer);
+	uint32_t other = 0U;
+	uint32_t * const fixed_pointer = &ws5_shadow;
+	//fixed_pointer = &other; // WS_18: la variable "other" étant déclarée en locale, son adresse est dans la stack (donc variable), elle ne peut être constante
+	_UNUSED(other);
+	++(*fixed_pointer);
 }
