@@ -1,6 +1,8 @@
 #include "ws5_probe.h"
 #include "ws5_state.h"
 
+uint32_t ws5_shadow = 0U;
+
 uint32_t ws5_sum_plain(void)
 {
     uint32_t first = ws5_shadow;

@@ -98,6 +98,7 @@ void workshop3and4(void)
 	uint32_t x = 25U;
 	uint32_t y = 15U;
 	const uint32_t *p = &x;
+	_UNUSED(p);
 	uint32_t * const q = &x;
 	//*p = 30; // Pas possible car *p en const
 	p = &y; // OK car le pointeur peut changer d'adresse pointée
@@ -116,7 +117,8 @@ void workshop5(void)
 {
 	ws5_reset();
 	ws5_tick();
-	ws5_get_events();
+	uint32_t u32toto= ws5_get_events();
+	_UNUSED(u32toto);
 	ws5_sum_plain();
 	ws5_sum_volatile();
 }

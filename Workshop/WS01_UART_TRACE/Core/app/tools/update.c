@@ -12,7 +12,8 @@ static void update(void) { }
 
 void update_init(void)
 {
-
+	_UNUSED(counter);
+	_UNUSED(tick);
 }
 
 

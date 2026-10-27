@@ -46,7 +46,7 @@ extern "C" {
 
 /* Exported macro ------------------------------------------------------------*/
 /* USER CODE BEGIN EM */
-
+#define _UNUSED(_X) {_X = _X;}
 /* USER CODE END EM */
 
 /* Exported functions prototypes ---------------------------------------------*/

@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 /* Déclarations publiques : le stockage se trouve dans ws5_state.c. */
-extern volatile uint32_t ws5_ticks;
+extern volatile uint32_t ws5_ticks; //WS5-10: Déclaration
 extern uint32_t ws5_shadow;
 extern const uint32_t ws5_limit;
 

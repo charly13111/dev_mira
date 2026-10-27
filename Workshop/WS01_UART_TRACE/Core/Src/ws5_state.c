@@ -1,7 +1,7 @@
 #include "ws5_state.h"
 
 /* Une seule définition de chaque objet exporté. */
-volatile uint32_t ws5_ticks = 0U;
+volatile uint32_t ws5_ticks = 0U;//WS5-10: Définition
 uint32_t ws5_shadow = 0U;
 const uint32_t ws5_limit = 3U;
 
