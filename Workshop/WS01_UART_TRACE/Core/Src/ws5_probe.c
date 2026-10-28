@@ -4,9 +4,16 @@
 
 uint32_t ws5_sum_plain(void)
 {
-    uint32_t first = ws5_shadow;
+#if 1
+	uint32_t first = ws5_shadow;
     uint32_t second = ws5_shadow;
     return first + second;
+#else
+    //Ws05-20: simplification possible car third est réutilisable étant donné que ws5_shadow n'est pas en volatile,
+    //sa valeur n'est pas rafraichie systématiquement (dépend de l'optimisation demandée lors de la compilation)
+    uint32_t third = ws5_shadow;
+    return (2*third);
+#endif //
 }
 
 uint32_t ws5_sum_volatile(void)

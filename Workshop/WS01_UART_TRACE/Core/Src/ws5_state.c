@@ -24,6 +24,12 @@ void ws5_reset(void)
 void ws5_tick(void)
 {
     ++ws5_ticks;
+    //WS5-19
+    uint32_t u32Local_ticks = ws5_ticks; // Lecture
+    u32Local_ticks++; // Calcul
+    ws5_ticks = u32Local_ticks; // Ecriture
+    // ws5_ticks déclaré en volatile : s'assure de récupérer la dernière valeur
+    //
     ++ws5_shadow;
     if (ws5_ticks == ws5_limit)
     {
