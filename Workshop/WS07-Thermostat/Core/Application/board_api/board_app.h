@@ -16,7 +16,7 @@
 #define _ADC_EOC_IT 1
 #define _ADC_EOC_DMA 2
 
-#define _ADC_EOC_MODE _ADC_EOC_POLLING
+#define _ADC_EOC_MODE _ADC_EOC_DMA
 
 extern void board_init(void);
 extern void board_polling(void);

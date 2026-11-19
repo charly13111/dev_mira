@@ -1,6 +1,14 @@
 #include "main.h"
 #include "board_app.h"
 
+#ifdef _ADC_EOC_MODE
+void board_adc_init(void);
+#endif //_ADC_EOC_MODE
+
+#if (_ADC_EOC_MODE == _ADC_EOC_DMA)
+void board_get_samples(void);
+#endif // _ADC_EOC_DMA
+
 /**
   * @brief init all board HW
   * @param
@@ -10,6 +18,11 @@
 void board_init(void)
 {
   printf("Welcome to STM32 world !\n\r");
+
+  //ADC init
+#ifdef _ADC_EOC_MODE
+  board_adc_init();
+#endif //_ADC_EOC_MODE
 }
 /**
   * @brief board polling process
@@ -35,7 +48,17 @@ void board_polling(void)
 	    }
 	}
 #endif //_ADC_EOC_MODE
+#if (_ADC_EOC_MODE == _ADC_EOC_DMA)
+	board_get_samples();
+#endif // _ADC_EOC_DMA
 }
+
+#if (_ADC_EOC_MODE == _ADC_EOC_POLLING)
+void board_adc_init(void)
+{
+
+}
+#endif //_ADC_EOC_MODE
 #if (_ADC_EOC_MODE == _ADC_EOC_IT)
 #define ADC_NB_CH 3
 
@@ -45,6 +68,10 @@ volatile uint8_t adc_seq_ready = 0;
 
 extern ADC_HandleTypeDef hadc1;
 
+void board_adc_init(void)
+{
+
+}
 void ADC_StartSequence(void)
 {
     adc_idx = 0;
@@ -66,4 +93,46 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
     }
 }
 #endif //_ADC_EOC_MODE
+
+#if (_ADC_EOC_MODE == _ADC_EOC_DMA)
+#define ADC_NB_CH 4
+uint16_t adc_buf[ADC_NB_CH];
+volatile uint8_t adc_ready = 0;
+extern ADC_HandleTypeDef hadc1;
+
+void board_adc_init(void)
+{
+	HAL_ADC_Start_DMA(&hadc1,
+	                  (uint32_t *)adc_buf,
+	                  ADC_NB_CH);
+}
+void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
+{
+    if (hadc->Instance == ADC1)
+    {
+        adc_ready = 1;
+        // ici on pourrait même si nécessaire envisager de copier le résultat dans un buffer "tampon"
+        // et relancer si necessaire de suite le scan des canaux !
+    }
+}
+void board_get_samples(void)
+{
+	if (adc_ready)
+	{
+	    adc_ready = 0;
+
+	    uint16_t ch0 = adc_buf[0];
+	    uint16_t ch1 = adc_buf[1];
+	    uint16_t ch2 = adc_buf[2];
+	    uint16_t ch3 = adc_buf[3];
+
+	    /* traitement */
+
+	    HAL_ADC_Start_DMA(&hadc1,
+	                      (uint32_t *)adc_buf,
+	                      ADC_NB_CH);
+	}
+}
+
+#endif //_ADC_EOC_DMA
 /*EOF*/
