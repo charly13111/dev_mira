@@ -2,6 +2,7 @@
 #define __GENERIC_TYPE_DEFS_H_
 
 #include <string.h>
+#include <stdio.h>
 #include "main.h"
 
 #define SCLASS volatile
