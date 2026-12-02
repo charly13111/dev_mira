@@ -1,6 +1,7 @@
 #include "main.h"
 #include "board_app.h"
 #include "scheduler_app.h"
+#include "stm32u0xx_ll_adc.h"
 #include "stm32u0xx_ll_dma.h"
 
 extern ADC_HandleTypeDef hadc1;
@@ -11,6 +12,9 @@ extern DMA_HandleTypeDef hdma_adc1;
 static volatile uint16_t adc_dma_buffer[BOARD_ADC_CHANNEL_COUNT];
 static volatile uint16_t adc_values[BOARD_ADC_CHANNEL_COUNT];
 static volatile uint8_t adc_started;
+/* Compteurs cumulés depuis le démarrage, visibles au débogueur. */
+static volatile uint32_t adc_overrun_count;
+static volatile uint32_t dma_transfer_error_count;
 
 /**
   * @brief for "printf"
@@ -107,8 +111,32 @@ void board_adc_start(void)
 
 void board_adc_poll(void)
 {
-    /* 2. Vérifier et acquitter la fin de transfert. */
-    if (!adc_started || !LL_DMA_IsActiveFlag_TC1(DMA1))
+    if (!adc_started)
+    {
+        return;
+    }
+
+    /* TE1 reste à scruter, car le canal DMA ne déclenche pas d’interruption. */
+    if (LL_DMA_IsActiveFlag_TE1(DMA1))
+    {
+        LL_DMA_ClearFlag_TE1(DMA1);
+        LL_DMA_ClearFlag_TC1(DMA1);
+        ++dma_transfer_error_count;
+        adc_started = 0U;
+
+        /* Le canal DMA s’arrête sur erreur. Arrêter aussi les conversions.
+           La commande LL lance l’arrêt sans attendre dans SysTick. */
+        __HAL_ADC_DISABLE_IT(&hadc1, ADC_IT_OVR);
+        if (LL_ADC_REG_IsConversionOngoing(ADC1))
+        {
+            LL_ADC_REG_StopConversion(ADC1);
+        }
+        return;
+    }
+
+    /* 2. Vérifier et acquitter la fin de transfert.
+       Un buffer circulaire réutilisé normalement ne signale pas une erreur. */
+    if (!LL_DMA_IsActiveFlag_TC1(DMA1))
     {
         return;
     }
@@ -120,6 +148,16 @@ void board_adc_poll(void)
         adc_values[channel] = adc_dma_buffer[channel];
     }
     main_sys_producteur(_MSG_ADC_EOC);
+}
+
+void HAL_ADC_ErrorCallback(ADC_HandleTypeDef *adc)
+{
+    /* OVR : une conversion se termine avant que le DMA lise la précédente.
+       HAL_ADC_IRQHandler() acquitte OVR avant d’appeler ce callback. */
+    if (adc->Instance == ADC1 && (HAL_ADC_GetError(adc) & HAL_ADC_ERROR_OVR) != 0U)
+    {
+        ++adc_overrun_count;
+    }
 }
 
 /* 4. Lire une voie depuis l’application. */
