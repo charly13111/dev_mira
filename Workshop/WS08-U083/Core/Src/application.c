@@ -6,6 +6,8 @@
 #include <stdio.h>
 
 static uint32_t last_tick;
+/* Dernières valeurs lues par l’application, visibles au débogueur. */
+static volatile uint16_t adc_last_values[BOARD_ADC_CHANNEL_COUNT];
 t_Time sTimeNow;
 
 /**
@@ -79,6 +81,7 @@ void application_init(void)
 
 	static sys_task_t one_sec_tsk= {0,(U16)(_SCHEDULER_1_SEC),(type_CallBack_p)One_Sec_Task}; // !!! important que cela soit en static si dans une fct !!!
 	main_sys_task_create(&one_sec_tsk); // Création d'une tâche de période 1 Seconde
+    board_adc_start();
 }
 /**
   * @brief main app process
@@ -115,7 +118,11 @@ void application_process(void)
 		case _MSG_WEEKLY_EVT:
 			break;
         case _MSG_ADC_EOC:
-			break;
+            for (uint32_t channel = 0; channel < BOARD_ADC_CHANNEL_COUNT; ++channel)
+            {
+                adc_last_values[channel] = board_adc_get_value(channel);
+            }
+            break;
 		case _MSG_MCU_REBOOT:
 			break;
 		case _MSG_EE_SAVE_ALL:
