@@ -3,7 +3,6 @@
 #include "scheduler_app.h"
 
 extern ADC_HandleTypeDef hadc1;
-extern TIM_HandleTypeDef htim6;
 extern UART_HandleTypeDef huart2;
 extern DMA_HandleTypeDef hdma_adc1;
 
