@@ -99,6 +99,7 @@ void application_process(void)
                 main_sys_task_timer();
                 main_sys_task_scheduler();
             }
+            board_polling();
             break;
         }
 		case _MSG_SECOND_EVT:
@@ -119,11 +120,16 @@ void application_process(void)
 			break;
 		case _MSG_EE_SAVE_ALL:
 			break;
+		case _MSG_BP_PRESSED:
+			printf("pressed\r\n");
+			break;
+		case _MSG_BP_RELAXED:
+			printf("relaxed\r\n");
+			break;
 		case _MSG_NOTHING:
 			break;
 		default :
 			break;
 	}
-    board_polling();
 }
 	/*EOF*/

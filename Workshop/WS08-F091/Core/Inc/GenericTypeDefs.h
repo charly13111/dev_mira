@@ -46,7 +46,7 @@ typedef struct s_Flag
 #define _UNUSED_VAR(_VAR) {_VAR=_VAR;}
 #define _NOP() {U8 u8LocalValue=0;_UNUSED_VAR(u8LocalValue);}
 
-#define output_toggle(X)		HAL_GPIO_TogglePin(X)
+#define output_toggle(X,Y)		HAL_GPIO_TogglePin(X,Y)
 #define output_high(X)     HAL_GPIO_WritePin(X,GPIO_PIN_SET)
 #define output_low(X)      HAL_GPIO_WritePin(X,GPIO_PIN_RESET)
 #define input_state     HAL_GPIO_ReadPin
