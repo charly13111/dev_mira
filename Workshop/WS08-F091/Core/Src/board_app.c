@@ -114,6 +114,20 @@ void board_polling(void)
 				adc_get_sample_cnt=adc_dma_sample_cnt;
 			}
 		}
+		{
+			static U32 dma_transfer_error_count_prev = 0;
+			static U32 adc_overrun_count_prev = 0;
+			if(dma_transfer_error_count_prev!=dma_transfer_error_count)
+			{
+				printf("dma_error\r\n");
+				dma_transfer_error_count_prev = dma_transfer_error_count;
+			}
+			if(adc_overrun_count_prev!=adc_overrun_count)
+			{
+				printf("adc_overrun\r\n");
+				adc_overrun_count_prev = adc_overrun_count;
+			}
+		}
 	}
 }
 
