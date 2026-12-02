@@ -20,18 +20,46 @@
 
 //Liste de pointeur sur une structure "sys_task_t"
 sys_task_t *sys_task_array_p[_MAIN_SYS_TASK_MAX_NBR]={NULL};
-static SchEvtMsg_e sSchEvtMsg=_MSG_NOTHING;
+/* Un bit en attente par type de message. */
+static volatile uint32_t pending_messages;
+
+_Static_assert(_MSG_LAST_ALLOWED <= 32, "Le masque accepte jusqu'à 32 identifiants");
 
 U8 all_sys_consommateur(void)
 {
-    U8 u8LastMsg = (U8)sSchEvtMsg;
-    sSchEvtMsg=_MSG_NOTHING;
-	return u8LastMsg;
+    if (pending_messages == 0U)
+    {
+        return _MSG_NOTHING;
+    }
+
+    uint32_t primask = __get_PRIMASK();
+    __disable_irq();
+    U8 message = _MSG_NOTHING;
+    for (U8 candidate = _MSG_NOTHING + 1U; candidate < _MSG_LAST_ALLOWED; ++candidate)
+    {
+        uint32_t flag = UINT32_C(1) << candidate;
+        if ((pending_messages & flag) != 0U)
+        {
+            pending_messages &= ~flag;
+            message = candidate;
+            break;
+        }
+    }
+    __set_PRIMASK(primask);
+    return message;
 }
 
 void main_sys_producteur(U8 message)
 {
-	sSchEvtMsg = (SchEvtMsg_e)message;
+    if (message == _MSG_NOTHING || message >= _MSG_LAST_ALLOWED)
+    {
+        return;
+    }
+
+    uint32_t primask = __get_PRIMASK();
+    __disable_irq();
+    pending_messages |= UINT32_C(1) << message;
+    __set_PRIMASK(primask);
 }
 /**
   * @brief init all scheduler parameters

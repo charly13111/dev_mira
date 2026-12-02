@@ -22,6 +22,8 @@
 #include "stm32f0xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "board_app.h"
+#include "scheduler_app.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -55,7 +57,6 @@
 /* USER CODE END 0 */
 
 /* External variables --------------------------------------------------------*/
-extern DMA_HandleTypeDef hdma_adc;
 extern ADC_HandleTypeDef hadc;
 /* USER CODE BEGIN EV */
 
@@ -130,7 +131,8 @@ void SysTick_Handler(void)
   /* USER CODE END SysTick_IRQn 0 */
   HAL_IncTick();
   /* USER CODE BEGIN SysTick_IRQn 1 */
-
+  main_sys_producteur(_MSG_OSTIMER_ACTION);
+  board_adc_poll();
   /* USER CODE END SysTick_IRQn 1 */
 }
 
@@ -153,20 +155,6 @@ void EXTI4_15_IRQHandler(void)
   /* USER CODE BEGIN EXTI4_15_IRQn 1 */
 
   /* USER CODE END EXTI4_15_IRQn 1 */
-}
-
-/**
-  * @brief This function handles DMA1 channel 1 interrupt.
-  */
-void DMA1_Ch1_IRQHandler(void)
-{
-  /* USER CODE BEGIN DMA1_Ch1_IRQn 0 */
-
-  /* USER CODE END DMA1_Ch1_IRQn 0 */
-  HAL_DMA_IRQHandler(&hdma_adc);
-  /* USER CODE BEGIN DMA1_Ch1_IRQn 1 */
-
-  /* USER CODE END DMA1_Ch1_IRQn 1 */
 }
 
 /**
