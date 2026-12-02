@@ -128,7 +128,7 @@ void application_process(void)
 		case _MSG_EE_SAVE_ALL:
 			break;
 		case _MSG_BP_PRESSED:
-			printf("pressed\r\n");
+			printf("pressed;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;\r\n");
 			break;
 		case _MSG_BP_RELAXED:
 			printf("relaxed\r\n");

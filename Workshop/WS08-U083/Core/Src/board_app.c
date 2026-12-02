@@ -101,6 +101,7 @@ void board_polling(void)
 			{
 				//pb !!!
 				printf("!\r\n");
+				adc_get_sample_cnt=adc_dma_sample_cnt;
 			}
 		}
 		else
@@ -108,7 +109,8 @@ void board_polling(void)
 			if((adc_get_sample_cnt-adc_dma_sample_cnt)>BOARD_ADC_CHANNEL_COUNT)
 			{
 				// pb! normalement jamais présent !!!
-				printf("!!\r\n");
+				printf("?\r\n");
+				adc_get_sample_cnt=adc_dma_sample_cnt;
 			}
 		}
 	}
