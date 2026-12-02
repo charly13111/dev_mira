@@ -13,8 +13,10 @@ static volatile uint16_t adc_dma_buffer[BOARD_ADC_CHANNEL_COUNT];
 static volatile uint16_t adc_values[BOARD_ADC_CHANNEL_COUNT];
 static volatile uint8_t adc_started;
 /* Compteurs cumulés depuis le démarrage, visibles au débogueur. */
-static volatile uint32_t adc_overrun_count;
-static volatile uint32_t dma_transfer_error_count;
+static volatile uint32_t adc_overrun_count=0;
+static volatile uint32_t dma_transfer_error_count=0;
+static volatile uint32_t adc_dma_sample_cnt=0;
+static volatile uint32_t adc_get_sample_cnt=0;
 
 /**
   * @brief for "printf"
@@ -88,6 +90,28 @@ void board_polling(void)
 			}
 		}
 	}
+	//ADC error management
+	static U32 u32LocalAdcErrCounter=0;
+	u32LocalAdcErrCounter++;
+	if(!(u32LocalAdcErrCounter%100))
+	{
+		if(adc_dma_sample_cnt>adc_get_sample_cnt)
+		{
+			if((adc_dma_sample_cnt-adc_get_sample_cnt)>BOARD_ADC_CHANNEL_COUNT)
+			{
+				//pb !!!
+				printf("!\r\n");
+			}
+		}
+		else
+		{
+			if((adc_get_sample_cnt-adc_dma_sample_cnt)>BOARD_ADC_CHANNEL_COUNT)
+			{
+				// pb! normalement jamais présent !!!
+				printf("!!\r\n");
+			}
+		}
+	}
 }
 
 void board_activity_toggle(void)
@@ -146,6 +170,7 @@ void board_adc_poll(void)
     for (uint32_t channel = 0; channel < BOARD_ADC_CHANNEL_COUNT; ++channel)
     {
         adc_values[channel] = adc_dma_buffer[channel];
+        adc_dma_sample_cnt++;
     }
     main_sys_producteur(_MSG_ADC_EOC);
 }
@@ -163,7 +188,8 @@ void HAL_ADC_ErrorCallback(ADC_HandleTypeDef *adc)
 /* 4. Lire une voie depuis l’application. */
 uint16_t board_adc_get_value(uint32_t channel)
 {
-    return channel < BOARD_ADC_CHANNEL_COUNT ? adc_values[channel] : 0U;
+	adc_get_sample_cnt++;
+	return channel < BOARD_ADC_CHANNEL_COUNT ? adc_values[channel] : 0U;
 }
 
 /*EOF*/
