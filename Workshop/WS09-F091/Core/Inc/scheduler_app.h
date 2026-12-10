@@ -9,6 +9,8 @@
 #define _SCHEDULER_200_MS ((1000/_SCHEDULER_TICKS_STEP_MS)/5)
 #define _SCHEDULER_1_SEC ((1000/_SCHEDULER_TICKS_STEP_MS))
 
+#define _MAIN_SYS_EVENT_BUFFER_DEPTH 10
+
 //Msg list
 typedef enum
 {
