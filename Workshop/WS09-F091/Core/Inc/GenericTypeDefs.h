@@ -1,6 +1,7 @@
 #ifndef __GENERIC_TYPE_DEFS_H_
 #define __GENERIC_TYPE_DEFS_H_
 
+#include <stdbool.h>
 #include <string.h>
 #include <stdio.h>
 #include "main.h"
@@ -22,7 +23,6 @@ typedef struct s_Flag
   unsigned char   b7:1;
 } t_Flag;
 
-#define bool unsigned char
 #define U8 unsigned char
 #define U16  unsigned short
 #define U32  unsigned long
@@ -33,8 +33,6 @@ typedef struct s_Flag
 #define S32 signed long
 #define s32 signed long
 //#define NULL 0
-#define false 0
-#define true 1
 #define FALSE false
 #define TRUE true
 
