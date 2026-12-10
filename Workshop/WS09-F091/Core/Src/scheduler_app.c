@@ -25,22 +25,29 @@ sys_task_t *sys_task_array_p[_MAIN_SYS_TASK_MAX_NBR]={NULL};
 static volatile SchEvtMsg_e pending_messages;
 static U8 *sys_ent_buffer_p=NULL;
 fifo_t main_sys_event_fifo={0};
+static U32 fifo_rejected;
 
 U8 all_sys_consommateur(void)
 {
-	U8 message = pending_messages;
-	pending_messages = _MSG_NOTHING;
-	return (U8)message;
+    U8 message;
+    if (fifo_read(&main_sys_event_fifo, &message) != FIFO_OK)
+    {
+    	return _MSG_NOTHING;
+    }
+    return message;
 }
 
 void main_sys_producteur(U8 message)
 {
-	if(pending_messages!=_MSG_NOTHING)
-	{
-		// un nouveau msg arrive et le précédent n'a pas été lu !!!
-		//printf("?\r\n");
-	}
-	pending_messages = (SchEvtMsg_e)message;
+    if (message <= _MSG_OSTIMER_ACTION || message >= _MSG_LAST_ALLOWED)
+    {
+        return;
+    }
+
+    if (fifo_write(&main_sys_event_fifo, &message) != FIFO_OK)
+    {
+        ++fifo_rejected;
+    };
 }
 /**
   * @brief init all scheduler parameters
