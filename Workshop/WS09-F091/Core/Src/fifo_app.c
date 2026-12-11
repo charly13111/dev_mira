@@ -5,6 +5,7 @@
 
 U8 fifo_init(fifo_t *f, void *buffer, int depth, int item_size)
 {
+	//Vérifie
 	if((f==NULL)||(buffer!=NULL)||(depth<=0)||(item_size<=0))
 	{
 		return FIFO_ERR_INIT;
@@ -22,6 +23,7 @@ void fifo_deinit(fifo_t *f)
 {
 	if (f == NULL)
 		return;
+	free(f->buf);
 	memset(f, 0, sizeof(*f));
 }
 

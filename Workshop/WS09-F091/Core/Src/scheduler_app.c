@@ -39,7 +39,7 @@ U8 all_sys_consommateur(void)
 
 void main_sys_producteur(U8 message)
 {
-    if (message <= _MSG_OSTIMER_ACTION || message >= _MSG_LAST_ALLOWED)
+    if (message <= _MSG_NOTHING || message >= _MSG_LAST_ALLOWED)
     {
         return;
     }

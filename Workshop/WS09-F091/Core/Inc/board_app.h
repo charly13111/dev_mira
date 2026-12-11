@@ -19,5 +19,6 @@ uint16_t board_adc_get_value(uint32_t channel);
 void board_activity_toggle(void);
 extern void board_init(void);
 extern void board_polling(void);
+extern void printf_consommateur(void);
 
 #endif //__BOARD_CONFIG_API_

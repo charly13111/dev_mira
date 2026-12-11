@@ -134,6 +134,7 @@ void application_process(void)
 			printf("relaxed\r\n");
 			break;
 		case _MSG_NOTHING:
+			printf_consommateur();
 			break;
 		default :
 			break;

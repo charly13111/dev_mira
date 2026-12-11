@@ -3,6 +3,7 @@
 #include "scheduler_app.h"
 #include "stm32f0xx_ll_adc.h"
 #include "stm32f0xx_ll_dma.h"
+#include "fifo_app.h"
 
 extern ADC_HandleTypeDef hadc;
 extern UART_HandleTypeDef huart2;
@@ -19,6 +20,10 @@ static volatile uint32_t adc_dma_sample_cnt=0;
 static volatile uint32_t adc_get_sample_cnt=0;
 static volatile uint32_t adc_missing_eoc=0;
 
+#define _PRINTF_FIFO_BUFFER_SIZE 100
+fifo_t printf_fifo={0};
+static U8 *printf_buffer_p=NULL;
+
 /**
   * @brief for "printf"
   * @param
@@ -29,12 +34,34 @@ int __io_putchar(int ch)
 {
     uint8_t byte = (uint8_t)ch;
 
+#ifdef _PRINTF_FIFO_BUFFER_SIZE
+    if (fifo_write(&printf_fifo, &byte) != FIFO_OK)
+    {
+        // pb!!!
+    };
+#else
     if (HAL_UART_Transmit(&huart2, &byte, 1U, 10U) != HAL_OK)
     {
         return EOF;
     }
+#endif //_PRINTF_FIFO_BUFFER_SIZE
     return ch;
 }
+
+void printf_consommateur(void)
+{
+#ifdef _PRINTF_FIFO_BUFFER_SIZE
+	uint8_t byte;
+	if (fifo_read(&printf_fifo, &byte) == FIFO_OK)
+    {
+	    if (HAL_UART_Transmit(&huart2, &byte, 1U, 10U) != HAL_OK)
+	    {
+	        ;//pb !!
+	    }
+    }
+#endif //_PRINTF_FIFO_BUFFER_SIZE
+}
+
 /**
   * @brief init all board HW
   * @param
@@ -45,6 +72,13 @@ void board_init(void)
 {
 	//Hello !
 	printf("Workshop08 NUCLEO-F091RC\r\n");
+#ifdef _PRINTF_FIFO_BUFFER_SIZE
+	U8 u8Err=fifo_init(&printf_fifo,printf_buffer_p,_PRINTF_FIFO_BUFFER_SIZE,sizeof(U8));
+	if(u8Err!=FIFO_OK)
+	{
+		// pb!
+	}
+#endif //_PRINTF_FIFO_BUFFER_SIZE
 }
 /**
   * @brief board polling process
